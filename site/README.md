@@ -1,0 +1,32 @@
+# 엔빵이 — 사이트 (프론트엔드)
+
+v2 화면 36장 기준 구현. 빌드 도구 없이 `index.html`을 브라우저로 열면 동작합니다. (모바일 크기 화면 권장)
+
+## 실행
+- `index.html` 더블클릭, 또는 `npx serve site` / VS Code Live Server
+- 테스트 계정: `soyeon_0312` / `1234` (그 외 `minsu_99`, `jieun_21`, `jiho_07`, `hana_77` 모두 비밀번호 `1234`)
+- 친구 추가 테스트: `taeyang_01`, `mina_22` 검색
+
+## 두 계정 실시간 시연
+브라우저 탭 2개를 열어 각각 다른 계정으로 로그인하세요. 한 탭에서 돈죠·송금했어요·정산 등록을 하면
+다른 탭에 알림 배너와 화면 갱신이 바로 반영됩니다. (같은 브라우저의 localStorage 공유)
+
+## 구조
+| 파일 | 역할 |
+|---|---|
+| `js/config.js` | 설정 (AI 엔드포인트, 돈죠/AI 일 한도, 시연 모드) |
+| `js/lib.js` | 분할 계산, 토스 딥링크, 은행, 포맷, 아바타 |
+| `js/store.js` | **데이터 계층(Data.*)** — 현재 localStorage. Firebase로 교체할 지점 |
+| `js/ui.js` | 라우터, 시트, 토스트, 이벤트 위임 |
+| `js/screens-a/b/c.js` | 화면 (계정·홈·모임·알림 / 정산·영수증·캘린더·AI / 프로필·친구·설정) |
+
+## 아직 가짜인 부분 (Firebase 연동 시 교체 — 개발계획.md 참고)
+- 로그인/데이터가 브라우저 localStorage → Firebase Auth/Firestore
+- 돈죠·AI 일 한도가 클라이언트에서만 검사 → Cloud Functions에서 강제
+- AI 코멘트가 브라우저 안의 말투 템플릿 → `config.js`의 `AI_ENDPOINT`에 Functions URL 지정하면 호출 (API 키는 서버에만)
+- 푸시 알림 → 현재는 같은 브라우저 탭 간 인앱 배너만. FCM 연동 필요
+- 비밀번호가 평문 저장 → Firebase Auth 사용 시 해결
+
+## 토스 결제
+`supertoss://send?bank=&accountNo=&amount=` (비공식). 은행명 매핑(`lib.js`의 BANKS[].toss)은 실기기 검증 필요.
+토스 앱이 없으면 열리지 않으므로 '계좌 복사'를 항상 함께 제공합니다.

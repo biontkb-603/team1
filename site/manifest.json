@@ -1,0 +1,12 @@
+{
+  "name": "엔빵이",
+  "short_name": "엔빵이",
+  "description": "더 쉬운 금융 관리 · 모임 정산 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF6D9",
+  "theme_color": "#FFF6D9",
+  "icons": [
+    { "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFF6D9'/%3E%3Cpath d='M50 50 L12 28 A44 44 0 1 1 12 72 Z' fill='%23F7DC6F' stroke='%235A4528' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='30' r='4' fill='%235A4528'/%3E%3C/svg%3E", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}

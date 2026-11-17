@@ -20,6 +20,15 @@ v2 화면 36장 기준 구현. 빌드 도구 없이 `index.html`을 브라우저
 | `js/ui.js` | 라우터, 시트, 토스트, 이벤트 위임 |
 | `js/screens-a/b/c.js` | 화면 (계정·홈·모임·알림 / 정산·영수증·캘린더·AI / 프로필·친구·설정) |
 
+## 이미지 (`img/`)
+`엔빵이 v2.pdf`의 화면에서 잘라 배경을 투명 처리한 PNG입니다. 원본이 저해상도 래스터라 크게 확대하면 흐릿합니다.
+| 파일 | 출처(PDF 쪽) | 사용처 |
+|---|---|---|
+| `logo.png`, `tagline.png`, `hero.png` | 1쪽 로그인 | 로그인 화면 |
+| `wordmark.png` | 5쪽 홈 | 홈 상단 '엔빵이' 글자 |
+| `char.png` | 25쪽 프로필 아바타 | 기본 아바타, 알림·AI 말풍선 아이콘 (`lib.js`의 `charImg`) |
+| `icon-*.png` | `char.png`로 생성 | 파비콘, PWA 아이콘 |
+
 ## 아직 가짜인 부분 (Firebase 연동 시 교체 — 개발계획.md 참고)
 - 로그인/데이터가 브라우저 localStorage → Firebase Auth/Firestore
 - 돈죠·AI 일 한도가 클라이언트에서만 검사 → Cloud Functions에서 강제

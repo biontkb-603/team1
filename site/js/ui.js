@@ -54,7 +54,7 @@ function notifIcon(n, size = 48) {
   const i = n.icon || {};
   if (i.u && DB.users[i.u]) return avatarHtml(DB.users[i.u], size);
   if (i.e) return `<span class="av" style="width:${size}px;height:${size}px;background:${i.bg || iconBg(i.e)};font-size:${size * .46}px">${esc(i.e)}</span>`;
-  return `<span class="av" style="width:${size}px;height:${size}px;background:#FDEDBF">${charSvg(Math.round(size * .78))}</span>`;
+  return `<span class="av" style="width:${size}px;height:${size}px;background:#FDEDBF">${charImg(Math.round(size * .78))}</span>`;
 }
 function banner(n) {
   const d = document.createElement('div'); d.className = 'banner';

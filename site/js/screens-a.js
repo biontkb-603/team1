@@ -3,9 +3,9 @@
 /* ================= 로그인 ================= */
 SCREENS.login = () => `
 <div class="page login"><div class="login-in">
-  <div class="logo"><span class="lc l">${charSvg(54)}</span><span class="lt">엔빵이</span><span class="lc r">${charSvg(46)}</span></div>
-  <p class="tag">더 쉬운 금융 관리</p>
-  <div class="hero">${charSvg(150)}</div>
+  <div class="logo"><img src="img/logo.png" alt="엔빵이" draggable="false"></div>
+  <p class="tagline"><img src="img/tagline.png" alt="더 쉬운 금융 관리" draggable="false"></p>
+  <div class="hero"><img src="img/hero.png" alt="" draggable="false"></div>
   <label class="field"><span class="fi">${ic('user', 20)}</span><input id="lg-id" placeholder="아이디를 입력해주세요." autocomplete="username" autocapitalize="off" data-enter="login"></label>
   <label class="field"><span class="fi">${ic('lock', 20)}</span><input id="lg-pw" type="password" placeholder="비밀번호를 입력해주세요." autocomplete="current-password" data-enter="login"><button class="eye" data-a="eye" type="button" aria-label="비밀번호 보기">${ic('eye', 22)}</button></label>
   <button class="btn primary big" data-a="login">로그인</button>
@@ -103,7 +103,7 @@ A['bank-pick'] = t => { (F[F.bankTarget] || {}).bank = t.dataset.n; closeSheet()
 SCREENS.home = () => {
   const me = Data.me(), st = Data.stats(me.id), gs = Data.groupsOf(me.id), unread = Data.unread(me.id);
   return `<div class="page-body home">
-  <div class="home-top"><span class="logo-s">엔빵이</span><button class="ib bell" data-a="go" data-h="#/notifications" aria-label="알림">${ic('bell', 26)}<i id="bell-dot" class="dot" ${unread ? '' : 'hidden'}></i></button></div>
+  <div class="home-top"><img class="logo-s" src="img/wordmark.png" alt="엔빵이" draggable="false"><button class="ib bell" data-a="go" data-h="#/notifications" aria-label="알림">${ic('bell', 26)}<i id="bell-dot" class="dot" ${unread ? '' : 'hidden'}></i></button></div>
   <h2 class="hello">안녕하세요, ${esc(me.name)}님!</h2><p class="hello-s">이번 달도 함께 정산해요!</p>
   <section class="card sum">
     <div class="sum-2"><div><span>내가 낼 금액</span><b class="red">${won(st.owe)}</b></div><i></i><div><span>받을 금액</span><b class="green">${won(st.recv)}</b></div></div>

@@ -74,12 +74,13 @@ const josaIGa = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >
 
 /* ---------- 아바타 / 캐릭터 ---------- */
 const AV_BG = ['#FFCFC0', '#FDEDBF', '#DCEBA0', '#C5DDF5'];
-const charSvg = px => `<svg width="${px}" height="${px}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 L12 28 A44 44 0 1 1 12 72 Z" fill="#F7DC6F" stroke="#5A4528" stroke-width="5" stroke-linejoin="round"/><circle cx="52" cy="30" r="4" fill="#5A4528"/><circle cx="64" cy="54" r="7" fill="#F5C45A" opacity=".6"/></svg>`;
+/* 엔빵이 캐릭터: PDF(엔빵이 v2.pdf)에서 추출한 이미지 (img/char.png) */
+const charImg = px => `<img class="chr" src="img/char.png" width="${px}" height="${px}" alt="" draggable="false">`;
 function avatarHtml(u, size = 44) {
   const a = (u && u.avatar) || u || { type: 'basic', idx: 0 };
   const s = `width:${size}px;height:${size}px`;
   if (a.type === 'photo') return `<span class="av" style="${s}"><img src="${a.url}" alt=""></span>`;
-  return `<span class="av" style="${s};background:${AV_BG[(a.idx || 0) % 4]}">${charSvg(Math.round(size * .78))}</span>`;
+  return `<span class="av" style="${s};background:${AV_BG[(a.idx || 0) % 4]}">${charImg(Math.round(size * .78))}</span>`;
 }
 function resizeImage(file, max = 240) {
   return new Promise((res, rej) => {

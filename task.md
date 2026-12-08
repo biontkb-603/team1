@@ -45,7 +45,43 @@
 - 커밋 2개(`43ec836` docs, `6b0ca8a` feat)를 `origin/main`에 푸시했다.
 - `.DS_Store`는 커밋하지 않았다.
 
+## 2026-12-08
+
+### 1. 시연 영상·배포 방향 정리
+- 시연 영상은 **제출용 mp4 파일** 하나만 있으면 된다. 공개 랜딩 페이지, OG 태그 같은 보강은 하지 않기로 했다.
+- 배포는 Vercel 대신 **GitHub Pages**로 정했다. 빌드 없는 정적 사이트에 해시 라우팅이고 저장소가 공개라서 충분하다. 포기한 것은 Vercel의 PR별 미리보기 URL뿐이다.
+
+### 2. 시연 영상 자동 녹화 (`1f7ce2e`)
+- `demo/record.js`: Playwright로 시나리오를 실행해 `demo/out/enppangi-demo.mp4`(1920×1080, 약 1분 39초, H.264)를 만든다.
+  - 실행: 루트에서 `npm install` 후 `npm run demo:record`. 느리게 찍으려면 `SPEED=1.3`.
+  - 시나리오: 로그인 → 홈 → 모임별 송금 현황 → 정산 만들기(지호 제외, 47,000원 ÷ 3, 잔돈 결제자 부담) → 돈죠 → 민수 계정에서 '송금했어요' → 소연 계정에서 입금 확인 → 캘린더 → AI 분석·말투 변경.
+  - 커서, 탭 효과, 단계 자막, 오프닝·엔딩 타이틀은 녹화할 때만 페이지에 주입한다. `site/` 코드는 바꾸지 않았다.
+  - 매번 localStorage를 비우고 시드 데이터에서 시작하므로 같은 영상이 나온다.
+- 문제와 해결:
+  - Playwright 기본 녹화(`recordVideo`)는 비트레이트가 약 1Mbps로 고정되어 글자가 뭉개졌다. 그래서 Chrome 화면 캡처(CDP screencast) JPEG 프레임을 ffmpeg(`ffmpeg-static`)로 직접 인코딩하도록 바꿨다.
+  - 소연 계정으로 돌아오면 홈에 예전 돈죠 배너가 떠서 종 아이콘을 가렸다. 배너를 닫고 종을 누르도록 고쳤다.
+  - 자막 제목의 줄바꿈이 적용되지 않던 문제를 CSS `white-space: pre-line`으로 고쳤다.
+- 검증: 스크립트가 끝까지 실행되는 것을 확인했다. 5초 간격 프레임으로 장면과 글자 선명도를 확인했다. 영상 전체를 재생해 보지는 않았다.
+- `package.json`(개발 도구 `playwright`, `ffmpeg-static`)과 `.gitignore`(`node_modules/`, `demo/out/`, `.DS_Store`)를 추가했다. 영상 파일은 커밋하지 않는다.
+
+### 3. GitHub Pages 배포
+- `.github/workflows/pages.yml`: `main`에 `site/**` 변경이 푸시되면 `site/` 폴더를 그대로 배포한다.
+- `site/README.md`에 배포 방법과 녹화 방법을 추가했다.
+- 배포 주소: https://biontkb-603.github.io/team1/
+- 병합 직후 첫 실행은 Pages가 꺼져 있어 실패했다. API로 Pages를 켜고(소스: GitHub Actions) 다시 실행해 성공했다.
+- 검증: 배포된 사이트를 헤드리스 Chrome으로 열어 `soyeon_0312` 로그인, 홈 화면, 이미지 로드를 확인했다. 스크립트 오류는 없었다.
+
+### 4. 커밋·PR·병합
+- `feature/demo-video` 브랜치에서 커밋하고 PR #1을 만들어 `main`에 병합했다(병합 커밋 `8960095`). 원격에 `develop` 브랜치가 없어서 대상은 `main`이다.
+- 푸시 인증 문제:
+  - 키체인에 저장된 HTTPS 인증 정보가 만료되어 있었다.
+  - `manizu2424` 계정은 이 저장소에 읽기 권한만 있다.
+  - 사용자가 `gh auth login`으로 `biontkb-603` 계정에 로그인하고 `gh auth refresh -s workflow`로 워크플로 권한을 추가한 뒤 푸시했다.
+  - 푸시할 때 쓴 명령: `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push ...`. 전역 git 설정은 바꾸지 않았다.
+
 ## 남은 일 / 참고
 - 브라우저에서 전체 화면을 직접 훑어보며 PDF와 비교하기.
 - 원본 이미지가 저해상도라 크게 확대하면 흐릿하다. 고해상도 원본이 생기면 `img/`를 교체한다.
 - Firebase 연동은 MVP 이후로 미뤘다. 착수 전 `개발계획.md`를 위의 문제점을 반영해 개정한다.
+- 시연 영상을 제출 전에 처음부터 끝까지 재생해 확인하기. 화면이 바뀌면 `npm run demo:record`로 다시 녹화한다(시나리오의 선택자도 함께 수정).
+- Pages 워크플로 실행 시 Node.js 20 지원 종료 경고가 나온다. 지금은 동작에 문제가 없고, actions 버전을 올리면 사라진다.

@@ -70,6 +70,14 @@ section > h2 { font-size: clamp(28px, 4vw, 40px); text-align: center; }
 .try ul { margin: 0 0 26px 20px; font-size: 15px; }
 .try li { margin: 6px 0; }
 
+/* 프로젝트 정보 */
+.credits { padding-top: 0; }
+.credits dl { display: grid; grid-template-columns: max-content 1fr; gap: 18px 28px; max-width: 760px; margin: 32px auto 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 24px; padding: 32px 36px; align-items: center; }
+.credits dt { font-weight: 900; color: var(--mute); font-size: 15px; }
+.credits dd { font-size: 17px; font-weight: 700; }
+.team { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+.team li { background: var(--y); border-radius: 999px; padding: 6px 18px; }
+
 footer { text-align: center; color: var(--mute); font-size: 13px; padding: 28px 16px 40px; border-top: 1px solid var(--line); }
 
 /* 영상 크게 보기 */
@@ -86,6 +94,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 28px 
   .grid, .flow { grid-template-columns: repeat(2, 1fr); }
   .try { flex-direction: column; text-align: center; padding: 36px 24px; }
   .try ul { text-align: left; }
+  .credits dl { grid-template-columns: 1fr; gap: 6px; padding: 26px 22px; } .credits dd { margin-bottom: 12px; }
 }
 @media (max-width: 560px) {
   section { padding: 48px 18px; }

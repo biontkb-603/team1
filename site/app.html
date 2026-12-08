@@ -13,6 +13,11 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<!-- 소개 페이지로 돌아가는 메뉴: PC(폰 틀 화면)에서만 보인다. 모바일은 로그인 화면·앱 설정의 링크 사용 -->
+<header class="site-nav">
+  <a class="sn-brand" href="index.html"><img src="img/char.png" alt=""><img src="img/wordmark.png" alt="엔빵이"></a>
+  <nav><a href="index.html#features">소개</a><a href="index.html#video">시연 영상</a><a href="index.html#team">팀 소개</a><a class="on" href="app.html">직접 시연해보기</a></nav>
+</header>
 <div id="app">
   <main id="screen"></main>
   <nav id="tabbar" hidden aria-label="메인 메뉴">

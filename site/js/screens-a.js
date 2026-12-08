@@ -11,6 +11,7 @@ SCREENS.login = () => `
   <button class="btn primary big" data-a="login">로그인</button>
   <p class="sub">계정이 없으신가요? <a class="lnk" href="#/signup">회원가입</a></p>
   ${CFG.DEMO_MODE ? `<p class="demo">테스트 계정 <button class="chip-s" data-a="demo-fill" data-v="soyeon_0312">soyeon_0312</button> / <button class="chip-s" data-a="demo-fill" data-v="1234">1234</button></p>` : ''}
+  <p class="demo"><a class="lnk" href="index.html">← 서비스 소개 · 시연 영상 보기</a></p>
 </div></div>`;
 A.login = () => {
   const id = $('#lg-id').value, pw = $('#lg-pw').value;

@@ -141,6 +141,7 @@ SCREENS.settings = () => {
   return `${hdr('앱 설정', { fb: '#/me' })}<div class="page-body">
   <h3 class="sec">알림</h3><section class="card list menu"><button class="mrow" data-a="go" data-h="#/settings/noti"><b>알림 설정</b>${ic('right', 20)}</button></section>
   <h3 class="sec">기타</h3><section class="card list menu">
+    <a class="mrow" href="index.html"><b>서비스 소개 · 시연 영상</b>${ic('right', 20)}</a>
     <button class="mrow" data-a="doc" data-k="help"><b>도움말 · 1:1 문의</b>${ic('right', 20)}</button>
     <button class="mrow" data-a="doc" data-k="terms"><b>이용약관</b>${ic('right', 20)}</button>
     <button class="mrow" data-a="doc" data-k="privacy"><b>개인정보 처리방침</b>${ic('right', 20)}</button></section>

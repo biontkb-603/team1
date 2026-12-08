@@ -40,6 +40,7 @@ const STEPS = ['로그인', '모임 정산 현황', '정산 만들기', '돈죠 
 const OVERLAY = `(() => {
   const STEPS = ${JSON.stringify(STEPS)};
   const css = \`
+    .site-nav{display:none!important} #app{margin-top:0!important;height:min(900px,96dvh)!important}
     #demo-cursor{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(90,69,40,.35);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;z-index:99999;transition:transform .12s}
     #demo-cursor.down{transform:scale(.75)}
     .demo-ripple{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #F2C94C;pointer-events:none;z-index:99998;animation:demo-rip .6s ease-out forwards}

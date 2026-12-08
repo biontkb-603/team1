@@ -1,3 +1,5 @@
 node_modules/
 demo/out/
 .DS_Store
+# 배경음악 원본은 라이선스상 재배포 금지 → 저장소에 올리지 않음
+*.mp3

@@ -6,6 +6,10 @@
  * Playwright 기본 녹화(recordVideo)는 비트레이트가 낮아 글자가 뭉개지므로,
  * Chrome 화면 캡처(CDP screencast)로 프레임을 받아 ffmpeg로 직접 인코딩한다.
  *
+ * 효과음: 녹화 중 탭·키 입력·토스트·알림 배너·타이틀 시각을 기록하고(demo/out/events.json),
+ * demo/mix.js가 효과음(demo/sfx.js)과 배경음악(demo/bgm.mp3, 선택)을 영상에 합친다.
+ * 소리만 바꿀 때는 다시 녹화하지 말고 npm run demo:mix.
+ *
  * - site/ 코드는 건드리지 않는다. 커서·탭 효과·자막은 녹화할 때만 페이지에 주입한다.
  * - 매번 localStorage를 비우고 시드 데이터에서 시작하므로 같은 영상이 나온다.
  * - 시나리오를 바꾸려면 아래 SCENARIO 부분만 고치면 된다.
@@ -16,6 +20,13 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const ffmpeg = require('ffmpeg-static');
+const { mix } = require('./mix');
+
+/* 효과음 이벤트: 실제 시각(초)으로 기록했다가 영상 첫 프레임 기준으로 바꾼다 */
+const EVENTS = [];
+const ev = kind => EVENTS.push({ wall: Date.now() / 1000, kind });
+const toastKind = (cls, text) => /banner/.test(cls) ? 'notify'
+  : /콕 찔렀/.test(text) ? 'nudge' : /입금을 확인|정산을 만들었/.test(text) ? 'success' : 'toast';
 
 const ROOT = path.join(__dirname, '..', 'site');
 const OUT = path.join(__dirname, 'out');
@@ -70,6 +81,9 @@ const OVERLAY = `(() => {
       document.body.appendChild(r); setTimeout(() => r.remove(), 700);
     }, true);
     addEventListener('mouseup', () => c.classList.remove('down'), true);
+    // 토스트·알림 배너가 뜨는 순간을 녹화 스크립트에 알려 효과음을 붙인다
+    const tr = document.getElementById('toast-root');
+    if (tr && window.__sfx) new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.className && window.__sfx(n.className, n.textContent)))).observe(tr, { childList: true });
   });
   window.__demo = {
     caption(i, title, desc) {
@@ -116,12 +130,12 @@ function helpers(page) {
     const b = await loc.boundingBox();
     await moveTo(b.x + b.width / 2, b.y + b.height / 2);
     await page.waitForTimeout(220);
-    await page.mouse.down(); await page.waitForTimeout(90); await page.mouse.up();
+    ev('tap'); await page.mouse.down(); await page.waitForTimeout(90); await page.mouse.up();
     await wait(pause);
   }
   async function type(sel, text, { pause = 500 } = {}) {
     await tap(sel, { pause: 250 });
-    await page.keyboard.type(text, { delay: 110 });
+    for (const ch of text) { ev('key'); await page.keyboard.type(ch); await page.waitForTimeout(110); }
     await wait(pause);
   }
   async function scroll(to, ms = 1200) {
@@ -137,7 +151,7 @@ async function scenario(page) {
   const { wait, tap, type, scroll, caption, moveTo } = helpers(page);
 
   // 오프닝
-  await page.evaluate(() => window.__demo.title('모임 정산, 1/n로 깔끔하게'));
+  ev('intro'); await page.evaluate(() => window.__demo.title('모임 정산, 1/n로 깔끔하게'));
   await wait(2600);
   await page.evaluate(() => window.__demo.hideTitle());
   await wait(900);
@@ -216,7 +230,7 @@ async function scenario(page) {
 
   // 엔딩
   await moveTo(W - 60, H - 60);
-  await page.evaluate(() => { window.__demo.clearCaption(); window.__demo.title('함께 쓰고, 깔끔하게 나눠요'); });
+  ev('outro'); await page.evaluate(() => { window.__demo.clearCaption(); window.__demo.title('함께 쓰고, 깔끔하게 나눠요'); });
   await wait(3200);
 }
 
@@ -232,6 +246,7 @@ async function scenario(page) {
   catch (e) { console.log('Playwright 크로미움이 없어 설치된 Chrome으로 녹화합니다'); browser = await chromium.launch({ channel: 'chrome' }); }
 
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+  await ctx.exposeBinding('__sfx', (src, cls, text) => ev(toastKind(cls, text)));
   await ctx.addInitScript(OVERLAY);
   // 첫 로드에서만 localStorage를 비워 항상 시드 데이터로 시작
   await ctx.addInitScript(() => { if (!sessionStorage.getItem('__demo_init')) { localStorage.clear(); sessionStorage.setItem('__demo_init', '1'); } });
@@ -262,10 +277,20 @@ async function scenario(page) {
     + `\nfile '${list[list.length - 1].file}'\n`;
   const listFile = path.join(frames, 'list.txt');
   fs.writeFileSync(listFile, concat);
-  const mp4 = path.join(OUT, 'enppangi-demo.mp4');
+  const silent = path.join(OUT, 'video-only.mp4');
   // 제출용으로 어디서나 재생되는 H.264/yuv420p, 30fps 고정
   execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile,
-    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'stillimage', '-movflags', '+faststart', '-an', mp4]);
+    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'stillimage', '-movflags', '+faststart', '-an', silent]);
   fs.rmSync(frames, { recursive: true, force: true });
-  console.log('완료:', mp4);
+
+  // 효과음 이벤트: 영상 첫 프레임 기준 시각. 첫 프레임보다 살짝 먼저 기록된 이벤트(오프닝)는 0초로 당긴다
+  const start = list[0].t, duration = tEnd - start;
+  const events = EVENTS.map(e => ({ t: +Math.max(0, e.wall - start).toFixed(3), kind: e.kind, raw: e.wall - start }))
+    .filter(e => e.raw > -1 && e.t < duration).map(({ t, kind }) => ({ t, kind }));
+  fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
+  const count = events.reduce((a, e) => (a[e.kind] = (a[e.kind] || 0) + 1, a), {});
+  console.log('효과음 이벤트:', JSON.stringify(count));
+
+  // 효과음·배경음악 합치기 (소리만 바꿀 때는 npm run demo:mix)
+  mix();
 })();

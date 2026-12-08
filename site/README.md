@@ -49,4 +49,5 @@ v2 화면 36장 기준 구현. 빌드 도구 없이 `app.html`을 브라우저�
 저장소 루트에서 `npm install` 후 `npm run demo:record` → `demo/out/enppangi-demo.mp4` (1920×1080, 약 1분 40초).
 소개 페이지의 영상을 바꾸려면 결과 파일을 `site/media/demo.mp4`로 복사해 커밋하세요.
 시나리오는 `demo/record.js`의 `scenario()`에 있습니다. 화면 문구나 선택자를 바꾸면 이 파일도 함께 고쳐 주세요.
-매번 시드 데이터에서 시작하므로 같은 영상이 나옵니다. 느리게 찍으려면 `SPEED=1.3 npm run demo:record`.
+매번 시드 데이터에서 시작하므로 같은 영상이 나옵니다.
+효과음(탭·키 입력·알림·완료음)은 `demo/sfx.js`가 코드로 합성해 녹화 중 기록한 이벤트 시각(`demo/out/events.json`)에 맞춰 넣습니다. 소리 없이 만들려면 `SFX=0 npm run demo:record`, 효과음만 들어 보려면 `node demo/sfx.js demo/out/sfx-preview.wav`. 느리게 찍으려면 `SPEED=1.3 npm run demo:record`.

@@ -20,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 실행: `site/app.html`을 브라우저로 열거나 `npx serve site`. 라우팅은 해시(`#/home`)라 별도 서버 설정이 필요 없다.
 - `site/index.html`은 앱이 아니라 **소개 페이지**(사이트 소개, 시연 영상 `media/demo.mp4`, 앱으로 가는 버튼)다. 스타일은 `css/landing.css`. 예전 주소(`index.html#/...`)로 들어오면 `app.html`로 넘긴다.
 - 배포: `main`에 `site/` 변경이 병합되면 GitHub Actions(`.github/workflows/pages.yml`)가 https://biontkb-603.github.io/team1/ 로 배포한다.
-- 시연 영상 재녹화: `npm install` 후 `npm run demo:record` → `demo/out/enppangi-demo.mp4`. 소개 페이지에 반영하려면 `site/media/demo.mp4`로 복사해 커밋한다.
+- 시연 영상 재녹화: `npm install` 후 `npm run demo:record` → `demo/out/enppangi-demo.mp4`. 소개 페이지에 반영하려면 `site/media/demo.mp4`로 복사해 커밋한다. 효과음은 `demo/sfx.js`가 합성하며 녹화 중 기록한 탭·토스트·배너 시각에 맞춰 들어간다(외부 음원 없음).
 - 테스트 계정: `soyeon_0312` / `1234` (`minsu_99`, `jieun_21`, `jiho_07`, `hana_77`도 비밀번호 `1234`).
 - 데이터를 초기 시드로 되돌리려면 브라우저 localStorage의 `enppang_db_v1` 키를 삭제하거나 콘솔에서 `Data.resetAll()`.
 - 두 계정 시연: 로그인 세션은 `sessionStorage`(탭별), DB는 `localStorage`(탭 공유)라서 탭 두 개에 서로 다른 계정으로 로그인하면 `storage` 이벤트로 알림 배너가 실시간 반영된다.

@@ -1,9 +1,9 @@
 # 엔빵이 — 사이트 (프론트엔드)
 
-v2 화면 36장 기준 구현. 빌드 도구 없이 `index.html`을 브라우저로 열면 동작합니다. (모바일 크기 화면 권장)
+v2 화면 36장 기준 구현. 빌드 도구 없이 `app.html`을 브라우저로 열면 동작합니다. `index.html`은 소개 페이지(사이트 소개 · 시연 영상 · 직접 시연해보기)입니다. (모바일 크기 화면 권장)
 
 ## 실행
-- `index.html` 더블클릭, 또는 `npx serve site` / VS Code Live Server
+- `app.html` 더블클릭, 또는 `npx serve site` / VS Code Live Server
 - 테스트 계정: `soyeon_0312` / `1234` (그 외 `minsu_99`, `jieun_21`, `jiho_07`, `hana_77` 모두 비밀번호 `1234`)
 - 친구 추가 테스트: `taeyang_01`, `mina_22` 검색
 
@@ -47,5 +47,6 @@ v2 화면 36장 기준 구현. 빌드 도구 없이 `index.html`을 브라우저
 
 ## 시연 영상 녹화
 저장소 루트에서 `npm install` 후 `npm run demo:record` → `demo/out/enppangi-demo.mp4` (1920×1080, 약 1분 40초).
+소개 페이지의 영상을 바꾸려면 결과 파일을 `site/media/demo.mp4`로 복사해 커밋하세요.
 시나리오는 `demo/record.js`의 `scenario()`에 있습니다. 화면 문구나 선택자를 바꾸면 이 파일도 함께 고쳐 주세요.
 매번 시드 데이터에서 시작하므로 같은 영상이 나옵니다. 느리게 찍으려면 `SPEED=1.3 npm run demo:record`.

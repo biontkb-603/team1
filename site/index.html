@@ -2,36 +2,102 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFF6D9">
-<title>엔빵이 — 더 쉬운 금융 관리</title>
-<link rel="manifest" href="manifest.json">
+<title>엔빵이 — 모임 정산, 1/n로 깔끔하게</title>
+<meta name="description" content="모임에서 쓴 돈을 1/n로 나누고, 송금 상태를 추적하고, 돈죠로 독촉하고, AI로 지출을 분석하는 정산 앱 엔빵이의 시연 페이지입니다.">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
+<script>
+  /* 앱을 app.html로 옮기기 전 주소(…/#/home 등)로 들어오면 앱으로 보낸다 */
+  if (location.hash.startsWith('#/')) location.replace('app.html' + location.hash);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-<div id="app">
-  <main id="screen"></main>
-  <nav id="tabbar" hidden aria-label="메인 메뉴">
-    <a href="#/home" data-tab="home" aria-label="홈"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span></a>
-    <a href="#/pay" data-tab="pay" aria-label="정산"><span class="w">₩</span></a>
-    <a href="#/calendar" data-tab="cal" aria-label="캘린더"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span></a>
-    <a href="#/me" data-tab="me" aria-label="프로필"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6z"/></svg></span></a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/char.png" alt=""><img class="wm" src="img/wordmark.png" alt="엔빵이"></a>
+  <nav>
+    <a href="#features">소개</a>
+    <a href="#video" data-open-video>시연 영상</a>
+    <a class="cta-s" href="app.html">직접 시연해보기</a>
   </nav>
-  <div id="sheet-root"></div>
-  <div id="toast-root" aria-live="polite"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-t">
+      <p class="eyebrow">모임 정산 앱</p>
+      <h1>모임에서 쓴 돈,<br><em>1/n로 깔끔하게</em></h1>
+      <p class="lead">누가 냈는지, 누가 아직 안 보냈는지 한눈에.<br>나눠 내고, 송금 확인하고, 깜빡한 친구는 <b>돈죠</b>로 콕 찔러요.</p>
+      <div class="btns">
+        <a class="btn primary" href="app.html">직접 시연해보기</a>
+        <button class="btn outline" type="button" data-open-video>▶ 시연 영상 보기</button>
+      </div>
+      <p class="acct">테스트 계정 <code>soyeon_0312</code> / <code>1234</code></p>
+    </div>
+    <div class="hero-img"><div class="phone"><img src="media/app-home.png" alt="엔빵이 앱 홈 화면" width="390" height="780"></div><img class="peek" src="img/char.png" alt=""></div>
+  </section>
+
+  <section class="video" id="video">
+    <h2>1분 40초 만에 둘러보기</h2>
+    <p class="sub">로그인부터 정산 만들기, 돈죠, 입금 확인, AI 지출 분석까지 실제 화면으로 보여드려요.</p>
+    <button class="vframe" type="button" data-open-video aria-label="시연 영상 크게 보기">
+      <video src="media/demo.mp4" poster="media/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <span class="play">▶ 크게 보기</span>
+    </button>
+  </section>
+
+  <section class="features" id="features">
+    <h2>엔빵이가 해주는 일</h2>
+    <div class="grid">
+      <article><span class="ic" style="background:#FCE083">÷</span><h3>1/n 자동 계산</h3><p>금액과 참여자만 고르면 끝. 나누어떨어지지 않는 잔돈은 결제한 사람이 부담해요.</p></article>
+      <article><span class="ic" style="background:#A0D9B8">✓</span><h3>송금 현황 한눈에</h3><p>모임별로 항목마다 누가 냈는지 완료 · 확인 중 · 미납으로 보여줘요.</p></article>
+      <article><span class="ic" style="background:#FFB4A2">👉</span><h3>돈죠 (독촉)</h3><p>아직 안 보낸 친구를 알림으로 콕. 같은 정산에 하루 3번까지만 보낼 수 있어요.</p></article>
+      <article><span class="ic" style="background:#C9B5F0">✦</span><h3>AI 지출 분석</h3><p>이번 달 내 몫을 카테고리별로 분석하고 소비 점수와 코멘트를 원하는 말투로 받아요.</p></article>
+    </div>
+    <ol class="flow">
+      <li><b>정산 등록</b><span>결제한 사람이 등록</span></li>
+      <li><b>송금했어요</b><span>참여자가 송금 후 알림</span></li>
+      <li><b>입금 확인</b><span>결제자가 통장 확인</span></li>
+      <li><b>정산 완료</b><span>모두 확인되면 끝</span></li>
+    </ol>
+  </section>
+
+  <section class="try" id="try">
+    <img src="img/char.png" alt="">
+    <div>
+      <h2>직접 눌러보세요</h2>
+      <p>가짜 데이터로 채워진 시연용 앱이에요. 무엇을 눌러도 괜찮아요.</p>
+      <ul>
+        <li>테스트 계정 <code>soyeon_0312</code> / <code>1234</code> (로그인 화면의 버튼을 누르면 자동 입력)</li>
+        <li><b>프로필 → 앱 설정</b>에서 민수·지은·지호 계정으로 바꿔 볼 수 있어요.</li>
+        <li>데이터는 이 브라우저에만 저장돼요. <b>앱 설정 → 시연 데이터 초기화</b>로 처음 상태로 돌아가요.</li>
+        <li>실제 이름·계좌번호·비밀번호는 입력하지 마세요.</li>
+      </ul>
+      <a class="btn primary" href="app.html">직접 시연해보기</a>
+    </div>
+  </section>
+</main>
+
+<footer>엔빵이 · 팀 프로젝트 시연용 프로토타입</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-label="시연 영상">
+    <button class="mclose" type="button" aria-label="닫기">✕</button>
+    <video id="mvideo" src="media/demo.mp4" poster="media/demo-poster.jpg" controls playsinline preload="none"></video>
+  </div>
 </div>
-<noscript>이 앱은 자바스크립트가 필요해요.</noscript>
-<script src="js/config.js"></script>
-<script src="js/lib.js"></script>
-<script src="js/store.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/screens-a.js"></script>
-<script src="js/screens-b.js"></script>
-<script src="js/screens-c.js"></script>
-<script src="js/app.js"></script>
+
+<script>
+  const modal = document.getElementById('modal'), mv = document.getElementById('mvideo');
+  const open = e => { e.preventDefault(); modal.hidden = false; mv.currentTime = 0; mv.play().catch(() => { }); };
+  const close = () => { mv.pause(); modal.hidden = true; };
+  document.querySelectorAll('[data-open-video]').forEach(el => el.addEventListener('click', open));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.mclose')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   "name": "엔빵이",
   "short_name": "엔빵이",
   "description": "더 쉬운 금융 관리 · 모임 정산 앱",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "display": "standalone",
   "background_color": "#FFF6D9",
   "theme_color": "#FFF6D9",

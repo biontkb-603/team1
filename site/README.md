@@ -50,4 +50,10 @@ v2 화면 36장 기준 구현. 빌드 도구 없이 `app.html`을 브라우저�
 소개 페이지의 영상을 바꾸려면 결과 파일을 `site/media/demo.mp4`로 복사해 커밋하세요.
 시나리오는 `demo/record.js`의 `scenario()`에 있습니다. 화면 문구나 선택자를 바꾸면 이 파일도 함께 고쳐 주세요.
 매번 시드 데이터에서 시작하므로 같은 영상이 나옵니다.
-효과음(탭·키 입력·알림·완료음)은 `demo/sfx.js`가 코드로 합성해 녹화 중 기록한 이벤트 시각(`demo/out/events.json`)에 맞춰 넣습니다. 소리 없이 만들려면 `SFX=0 npm run demo:record`, 효과음만 들어 보려면 `node demo/sfx.js demo/out/sfx-preview.wav`. 느리게 찍으려면 `SPEED=1.3 npm run demo:record`.
+효과음(탭·키 입력·알림·완료음)은 `demo/sfx.js`가 코드로 합성해 녹화 중 기록한 이벤트 시각(`demo/out/events.json`)에 맞춰 넣습니다. 효과음만 들어 보려면 `node demo/sfx.js demo/out/sfx-preview.wav`.
+
+배경음악은 `demo/bgm.mp3`에 두면 들어갑니다. 라이선스상 원본 음원은 재배포할 수 없어 **저장소에 올리지 않습니다**(`.gitignore`의 `*.mp3`). 현재 영상의 곡은 Pixabay의 tatamusic "Cute Cute Music"(590376)이며, 다시 녹화하는 사람은 직접 내려받아 `demo/bgm.mp3`로 저장하세요.
+곡이 영상보다 짧으면 끝의 조용한 꼬리를 잘라 내고 처음과 3초 크로스페이드로 이어 붙입니다.
+
+소리만 바꿀 때는 다시 녹화하지 말고 `npm run demo:mix`(마지막 녹화의 `video-only.mp4`와 `events.json` 사용).
+- `BGM_VOL=0.3 npm run demo:mix` 배경음악 볼륨(기본 0.22), `BGM=0` 배경음악 없이, `BGM=경로` 다른 곡, `SFX=0` 효과음 없이 느리게 찍으려면 `SPEED=1.3 npm run demo:record`.

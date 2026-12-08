@@ -7,7 +7,8 @@
  * Chrome 화면 캡처(CDP screencast)로 프레임을 받아 ffmpeg로 직접 인코딩한다.
  *
  * 효과음: 녹화 중 탭·키 입력·토스트·알림 배너·타이틀 시각을 기록하고(demo/out/events.json),
- * demo/sfx.js가 합성한 효과음을 그 시각에 얹어 오디오 트랙으로 합친다. 소리 없이 만들려면 SFX=0.
+ * demo/mix.js가 효과음(demo/sfx.js)과 배경음악(demo/bgm.mp3, 선택)을 영상에 합친다.
+ * 소리만 바꿀 때는 다시 녹화하지 말고 npm run demo:mix.
  *
  * - site/ 코드는 건드리지 않는다. 커서·탭 효과·자막은 녹화할 때만 페이지에 주입한다.
  * - 매번 localStorage를 비우고 시드 데이터에서 시작하므로 같은 영상이 나온다.
@@ -19,7 +20,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const ffmpeg = require('ffmpeg-static');
-const { renderTrack } = require('./sfx');
+const { mix } = require('./mix');
 
 /* 효과음 이벤트: 실제 시각(초)으로 기록했다가 영상 첫 프레임 기준으로 바꾼다 */
 const EVENTS = [];
@@ -276,27 +277,20 @@ async function scenario(page) {
     + `\nfile '${list[list.length - 1].file}'\n`;
   const listFile = path.join(frames, 'list.txt');
   fs.writeFileSync(listFile, concat);
-  const mp4 = path.join(OUT, 'enppangi-demo.mp4'), silent = path.join(OUT, 'video-only.mp4');
+  const silent = path.join(OUT, 'video-only.mp4');
   // 제출용으로 어디서나 재생되는 H.264/yuv420p, 30fps 고정
   execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile,
     '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'stillimage', '-movflags', '+faststart', '-an', silent]);
   fs.rmSync(frames, { recursive: true, force: true });
 
-  // 효과음 트랙: 이벤트 시각을 영상 첫 프레임 기준으로 바꿔 합성한 뒤 영상과 합친다
+  // 효과음 이벤트: 영상 첫 프레임 기준 시각. 첫 프레임보다 살짝 먼저 기록된 이벤트(오프닝)는 0초로 당긴다
   const start = list[0].t, duration = tEnd - start;
-  // 첫 프레임보다 살짝 먼저 기록된 이벤트(오프닝)는 0초로 당긴다
   const events = EVENTS.map(e => ({ t: +Math.max(0, e.wall - start).toFixed(3), kind: e.kind, raw: e.wall - start }))
     .filter(e => e.raw > -1 && e.t < duration).map(({ t, kind }) => ({ t, kind }));
   fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify(events, null, 1));
-  if (process.env.SFX === '0') fs.renameSync(silent, mp4);
-  else {
-    const wav = path.join(OUT, 'sfx.wav');
-    fs.writeFileSync(wav, renderTrack(events, duration));
-    execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-map', '0:v', '-map', '1:a',
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4]);
-    fs.rmSync(silent); fs.rmSync(wav);
-  }
   const count = events.reduce((a, e) => (a[e.kind] = (a[e.kind] || 0) + 1, a), {});
-  console.log('효과음:', JSON.stringify(count));
-  console.log('완료:', mp4);
+  console.log('효과음 이벤트:', JSON.stringify(count));
+
+  // 효과음·배경음악 합치기 (소리만 바꿀 때는 npm run demo:mix)
+  mix();
 })();

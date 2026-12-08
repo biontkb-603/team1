@@ -235,7 +235,7 @@ async function scenario(page) {
   // 첫 로드에서만 localStorage를 비워 항상 시드 데이터로 시작
   await ctx.addInitScript(() => { if (!sessionStorage.getItem('__demo_init')) { localStorage.clear(); sessionStorage.setItem('__demo_init', '1'); } });
   const page = await ctx.newPage();
-  await page.goto(url + '#/login');
+  await page.goto(url + 'app.html#/login');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 

@@ -15,9 +15,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 실행 / 검증
 
-빌드, 린트, 테스트 설정이 없다(`package.json` 없음).
+빌드, 린트, 테스트 설정이 없다. 루트 `package.json`은 시연 영상 녹화 도구(`playwright`, `ffmpeg-static`)용이며 `site/`와는 관계없다.
 
-- 실행: `site/index.html`을 브라우저로 열거나 `npx serve site`. 라우팅은 해시(`#/home`)라 별도 서버 설정이 필요 없다.
+- 실행: `site/app.html`을 브라우저로 열거나 `npx serve site`. 라우팅은 해시(`#/home`)라 별도 서버 설정이 필요 없다.
+- `site/index.html`은 앱이 아니라 **소개 페이지**(사이트 소개, 시연 영상 `media/demo.mp4`, 앱으로 가는 버튼)다. 스타일은 `css/landing.css`. 예전 주소(`index.html#/...`)로 들어오면 `app.html`로 넘긴다.
+- 배포: `main`에 `site/` 변경이 병합되면 GitHub Actions(`.github/workflows/pages.yml`)가 https://biontkb-603.github.io/team1/ 로 배포한다.
+- 시연 영상 재녹화: `npm install` 후 `npm run demo:record` → `demo/out/enppangi-demo.mp4`. 소개 페이지에 반영하려면 `site/media/demo.mp4`로 복사해 커밋한다.
 - 테스트 계정: `soyeon_0312` / `1234` (`minsu_99`, `jieun_21`, `jiho_07`, `hana_77`도 비밀번호 `1234`).
 - 데이터를 초기 시드로 되돌리려면 브라우저 localStorage의 `enppang_db_v1` 키를 삭제하거나 콘솔에서 `Data.resetAll()`.
 - 두 계정 시연: 로그인 세션은 `sessionStorage`(탭별), DB는 `localStorage`(탭 공유)라서 탭 두 개에 서로 다른 계정으로 로그인하면 `storage` 이벤트로 알림 배너가 실시간 반영된다.
@@ -25,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 아키텍처
 
-스크립트는 ES Module이 아니라 `index.html`에서 **순서대로 로드되는 전역 스크립트**다. 로드 순서가 곧 의존 순서다: `config → lib → store → ui → screens-a/b/c → app`. 새 파일을 추가하면 `index.html`의 `<script>` 순서에 직접 등록해야 한다.
+스크립트는 ES Module이 아니라 `app.html`에서 **순서대로 로드되는 전역 스크립트**다. 로드 순서가 곧 의존 순서다: `config → lib → store → ui → screens-a/b/c → app`. 새 파일을 추가하면 `app.html`의 `<script>` 순서에 직접 등록해야 한다.
 
 ### 계층 구조
 - **`store.js` — 데이터 계층(`Data.*`)**: 현재 localStorage 구현이며, **Firebase로 교체할 단일 지점**이다. 화면 코드는 DB 객체를 직접 건드리지 않고 `Data.*`만 호출하도록 분리한 설계이므로 이 경계를 유지한다. (예외: `ui.js`의 `notifIcon`이 `DB.users`를 직접 읽는다.) 비즈니스 규칙(상태 전이, 돈죠 한도, 알림 생성, 점수 산식)이 모두 여기에 있다.

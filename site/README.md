@@ -39,3 +39,13 @@ v2 화면 36장 기준 구현. 빌드 도구 없이 `index.html`을 브라우저
 ## 토스 결제
 `supertoss://send?bank=&accountNo=&amount=` (비공식). 은행명 매핑(`lib.js`의 BANKS[].toss)은 실기기 검증 필요.
 토스 앱이 없으면 열리지 않으므로 '계좌 복사'를 항상 함께 제공합니다.
+
+## 배포 (GitHub Pages)
+`main`에 `site/` 변경이 푸시되면 `.github/workflows/pages.yml`이 `site/` 폴더를 그대로 배포합니다.
+최초 1회 저장소 **Settings → Pages → Source: GitHub Actions**로 설정해야 합니다.
+주소: https://biontkb-603.github.io/team1/
+
+## 시연 영상 녹화
+저장소 루트에서 `npm install` 후 `npm run demo:record` → `demo/out/enppangi-demo.mp4` (1920×1080, 약 1분 40초).
+시나리오는 `demo/record.js`의 `scenario()`에 있습니다. 화면 문구나 선택자를 바꾸면 이 파일도 함께 고쳐 주세요.
+매번 시드 데이터에서 시작하므로 같은 영상이 나옵니다. 느리게 찍으려면 `SPEED=1.3 npm run demo:record`.
